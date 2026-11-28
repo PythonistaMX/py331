@@ -1,0 +1,43 @@
+{
+  "name": "py331 · PySpark y Spark SQL (Pythonista)",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  "workspaceFolder": "/workspaces/py701",
+  "forwardPorts": [8888, 4040, 8080],
+  "portsAttributes": {
+    "8888": { "label": "JupyterLab", "onAutoForward": "notify" },
+    "4040": { "label": "Spark UI", "onAutoForward": "notify" },
+    "8080": { "label": "Unity Catalog OSS (bajo demanda)", "onAutoForward": "notify" }
+  },
+  "hostRequirements": {
+    "cpus": 4,
+    "memory": "8gb"
+  },
+  "remoteEnv": {
+    "UC_URI": "http://localhost:8080",
+    "UC_CATALOG": "unity",
+    "UC_AUTH_TYPE": "static",
+    "UC_TOKEN": "not-used",
+    "SPARK_CONF_DIR": "/opt/spark-conf",
+    "SPARK_EXTRA_JARS_DIR": "/opt/spark-jars",
+    "JBANG_DIR": "/opt/jbang-home"
+  },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "jupyter.notebookFileRoot": "${fileDirname}"
+      },
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-toolsai.jupyter"
+      ]
+    },
+    "codespaces": {
+      "openFiles": ["README.md"]
+    }
+  }
+}
