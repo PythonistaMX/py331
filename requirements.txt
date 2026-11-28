@@ -5,7 +5,7 @@
 # No incluir sparksql-magic: las consultas SQL se hacen con spark.sql().
 pyspark[sql]==4.1.1
 delta-spark==4.3.1
-pandas>=2.2.0,<3
+pandas>=3.1.1,<4
 jupyterlab==4.6.6
 ipykernel==7.4.0
 unitycatalog-client==0.7.0
