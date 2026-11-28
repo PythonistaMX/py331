@@ -1,7 +1,7 @@
 ---
 # Valida pies, logo de portada y etiquetas; ejecuta con nbclient los
-# cuadernos de lección de la raíz (no legado/) y recorre el historial con
-# gitleaks.
+# cuadernos de lección de la raíz y de soluciones/ (no legado/) y recorre
+# el historial con gitleaks.
 #
 # Entorno de ejecución: el mismo del devcontainer sin construir la imagen.
 # Python 3.12, JDK 17, requirements.txt (PySpark 4.1.1, delta-spark 4.3.1),
