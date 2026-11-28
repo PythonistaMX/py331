@@ -4,6 +4,15 @@ Los JAR se leen de SPARK_EXTRA_JARS_DIR (horneados en la imagen). No se usa
 spark.jars.packages ni configure_spark_with_delta_pip, para no descargar
 artefactos de Maven/Ivy en tiempo de ejecución. El servidor de UC OSS se
 arranca bajo demanda con scripts/iniciar_uc.sh (JBang, puerto 8080).
+
+Todos los cuadernos del curso crean su sesión así (se ejecutan desde la raíz
+del repositorio):
+
+    from sesion_spark import crear_sesion
+    spark = crear_sesion("py331-<cuaderno>")
+
+Los cuadernos que necesitan el catálogo llaman a
+``crear_sesion(..., con_unity=True)`` con el servidor ya arrancado.
 """
 
 from __future__ import annotations
@@ -33,9 +42,14 @@ def _lista_jars(directorio: str) -> list[str]:
 
 def crear_sesion(
     app_name: str = "py331-pyspark",
-    con_unity: bool = True,
+    con_unity: bool = False,
 ) -> SparkSession:
-    """Crea una sesión local con Delta; añade el catálogo UC si hay UC_URI."""
+    """Crea una sesión local con Delta.
+
+    Con ``con_unity=True`` y ``UC_URI`` definido, añade el catálogo de Unity
+    Catalog OSS y lo deja como catálogo por omisión. Por omisión no se usa,
+    porque el servidor de UC solo se arranca bajo demanda.
+    """
     jars = _lista_jars(os.environ.get("SPARK_EXTRA_JARS_DIR", DEFAULT_JARS_DIR))
     classpath = os.pathsep.join(jars)
 

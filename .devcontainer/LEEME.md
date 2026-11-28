@@ -18,13 +18,13 @@ En Visual Studio Code o GitHub Codespaces: «Reopen in Container».
 ./scripts/iniciar_uc.sh    # cuando haga falta el catálogo
 ```
 
+Todos los cuadernos crean la sesión con el módulo `sesion_spark.py` de la raíz del repositorio:
+
 ```python
-from pathlib import Path
-import sys
-sys.path.insert(0, str(Path(".devcontainer").resolve()))
 from sesion_spark import crear_sesion
 
-spark = crear_sesion()
+spark = crear_sesion("py331-mi-cuaderno")                  # Spark + Delta
+spark = crear_sesion("py331-mi-cuaderno", con_unity=True)  # además UC OSS (servidor arrancado)
 ```
 
 La prueba automática está en `probar_entorno.py`. Para detener el servidor: `./scripts/detener_uc.sh`.

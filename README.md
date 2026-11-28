@@ -4,7 +4,7 @@ PySpark y Spark SQL.
 
 Curso de PySpark, Spark SQL y Delta Lake, con una introducción breve a Unity Catalog open source.
 
-El entorno reproducible está en `.devcontainer/`. Arranque de Unity Catalog OSS bajo demanda: `scripts/iniciar_uc.sh`. Las consultas SQL se hacen con `spark.sql()`, no con extensiones de celda.
+El entorno reproducible está en `.devcontainer/`. Arranque de Unity Catalog OSS bajo demanda: `scripts/iniciar_uc.sh`. Las consultas SQL se hacen con `spark.sql()`, no con extensiones de celda. Todos los cuadernos crean la sesión con `sesion_spark.crear_sesion()` (módulo en la raíz; Unity Catalog solo con `con_unity=True`).
 
 ## Licencias
 
