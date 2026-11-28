@@ -4,7 +4,7 @@
     "dockerfile": "Dockerfile",
     "context": ".."
   },
-  "workspaceFolder": "/workspaces/py701",
+  "workspaceFolder": "/workspaces/py331",
   "forwardPorts": [8888, 4040, 8080],
   "portsAttributes": {
     "8888": { "label": "JupyterLab", "onAutoForward": "notify" },

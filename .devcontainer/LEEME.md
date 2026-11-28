@@ -1,8 +1,6 @@
 # Entorno de desarrollo propuesto para py331 (PySpark y Spark SQL)
 
-Propuesta local, **sin publicar**. El material didáctico y el orden de los cuadernos los define el Experto docente. Este directorio prepara el entorno técnico alineado con su especificación del 28-nov-2026.
-
-Queda **pendiente** si el contenido se publica como un solo curso (py331, 38 h) o se divide en py331 + py335.
+Entorno técnico de py331. El material didáctico y el orden de los cuadernos los define el Experto docente. Las versiones siguen su especificación del 28-nov-2026. Delta Lake y la introducción a Unity Catalog OSS quedan dentro de py331 (no hay un curso py335 aparte). Las consultas SQL se hacen con `spark.sql()`.
 
 ## Qué incluye
 
