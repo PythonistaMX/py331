@@ -30,6 +30,6 @@ while IFS= read -r jar; do
   copied=$((copied + 1))
 done < /tmp/jars-fetched.txt
 
-ls -1 "$DEST" | sort > "$DEST/MANIFEST.txt"
+find "$DEST" -maxdepth 1 -type f -name '*.jar' -printf '%f\n' | sort > "$DEST/MANIFEST.txt"
 echo "JAR copiados a $DEST: $copied (omitidos Spark/Scala provistos: $skipped)"
 cat "$DEST/MANIFEST.txt"
