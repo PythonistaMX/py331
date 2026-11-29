@@ -4,7 +4,7 @@ Rama `contenido/py331-cuadernos-2811` (base origin/main `6959d6a`). **Sin push**
 
 ## Dónde quedé
 
-Bloques 05 a 10 y 12 terminados. 12 (`12_sql_consultas_tipos_y_ansi.ipynb` y soluciones): `spark.sql()` y vistas temporales, `SELECT`/`WHERE`/`ORDER BY`/`LIMIT`/`OFFSET`, funciones, `GROUP BY`/`HAVING`, orden lógico de una consulta, `CASE`, tipos, `CAST` y modo ANSI (`TRY_CAST`, `try_divide`, `try_add`), arreglos y `LATERAL VIEW`, `TABLESAMPLE`; dos rondas en el devcontainer sin red, OK (soluciones con cwd `soluciones/`). El 11 no se toca. 10 tiene una revisión con cambios (I1, I2, M1, M2) que va en un commit aparte. 12 espera revisión de Experto docente. Siguiente: 13 (uniones en SQL) y 14.
+Bloques 05 a 10 y 12 terminados. 12 (`12_sql_consultas_tipos_y_ansi.ipynb` y soluciones): `spark.sql()` y vistas temporales, `SELECT`/`WHERE`/`ORDER BY`/`LIMIT`/`OFFSET`, funciones, `GROUP BY`/`HAVING`, orden lógico de una consulta, `CASE`, tipos, `CAST` y modo ANSI (`TRY_CAST`, `try_divide`, `try_add`), arreglos y `LATERAL VIEW`, `TABLESAMPLE`; dos rondas en el devcontainer sin red, OK (soluciones con cwd `soluciones/`). El 11 no se toca. 10: correcciones de su revisión (tabla de a[i] y F.get, dropFields definido, §7.1 con collect_list, cache() definido con su causa real) aplicadas en un commit aparte; 10 y su solución ejecutados una ronda, OK. 12 espera revisión de Experto docente. Siguiente: 13 (uniones en SQL) y 14.
 
 ## Commits desde `9410b7e` (cherry-pick de la CI de soluciones/)
 
