@@ -4,7 +4,7 @@ Rama `contenido/py331-cuadernos-2811` (base origin/main `6959d6a`). **Sin push**
 
 ## Dónde quedé
 
-Bloques 05 a 10 y 12 terminados. 12 (`12_sql_consultas_tipos_y_ansi.ipynb` y soluciones): `spark.sql()` y vistas temporales, `SELECT`/`WHERE`/`ORDER BY`/`LIMIT`/`OFFSET`, funciones, `GROUP BY`/`HAVING`, orden lógico de una consulta, `CASE`, tipos, `CAST` y modo ANSI (`TRY_CAST`, `try_divide`, `try_add`), arreglos y `LATERAL VIEW`, `TABLESAMPLE`; dos rondas en el devcontainer sin red, OK (soluciones con cwd `soluciones/`). El 11 no se toca. 10: correcciones de su revisión (tabla de a[i] y F.get, dropFields definido, §7.1 con collect_list, cache() definido con su causa real) aplicadas en un commit aparte; 10 y su solución ejecutados una ronda, OK. 12: correcciones de su revisión (CAST definido antes de su primer uso, motivo de la vista en TABLESAMPLE, DISTINCT y COUNT_IF definidos, §12–§13 en el objetivo y GROUP BY n explicado) aplicadas en un commit aparte; 12 y su solución ejecutados una ronda, OK. Siguiente: 13 (joins en SQL) y 14.
+Bloques 05 a 10, 12, 13 y 14 terminados. 12 (`12_sql_consultas_tipos_y_ansi.ipynb` y soluciones): `spark.sql()` y vistas temporales, `SELECT`/`WHERE`/`ORDER BY`/`LIMIT`/`OFFSET`, funciones, `GROUP BY`/`HAVING`, orden lógico de una consulta, `CASE`, tipos, `CAST` y modo ANSI (`TRY_CAST`, `try_divide`, `try_add`), arreglos y `LATERAL VIEW`, `TABLESAMPLE`; dos rondas en el devcontainer sin red, OK (soluciones con cwd `soluciones/`). El 11 no se toca. 10: correcciones de su revisión (tabla de a[i] y F.get, dropFields definido, §7.1 con collect_list, cache() definido con su causa real) aplicadas en un commit aparte; 10 y su solución ejecutados una ronda, OK. 12: correcciones de su revisión (CAST definido antes de su primer uso, motivo de la vista en TABLESAMPLE, DISTINCT y COUNT_IF definidos, §12–§13 en el objetivo y GROUP BY n explicado) aplicadas en un commit aparte; 12 y su solución ejecutados una ronda, OK. 13 (`13_joins_en_sql.ipynb` y soluciones): joins en SQL con las mismas tablas del 09 (INNER, LEFT/RIGHT/FULL, SEMI/ANTI, ON frente a WHERE, CROSS, varios joins con agregación, claves repetidas, pista `BROADCAST` con EXPLAIN, equivalencia con la API); dos rondas OK. 14 (`14_cte_valores_y_conjuntos.ipynb` y soluciones): `VALUES`, `WITH` (CTE encadenadas), `UNION [ALL]`, `INTERSECT`, `EXCEPT [ALL]`, `NUM_COLUMNS_MISMATCH`, precedencia de operadores de conjuntos y equivalentes de la API; dos rondas OK. Esperan revisión de Experto docente. Siguiente: miniproyecto Parquet de bronce a plata.
 
 ## Commits desde `9410b7e` (cherry-pick de la CI de soluciones/)
 
@@ -24,7 +24,7 @@ Las correcciones de B01 (`79e5951`) y las de B02 (`8a6158c`) ya están aplicadas
 
 - Revisión de Experto docente del bloque 06.
 - **Hecho:** este archivo se renombró de `ESTADO_PY701_2811.md` a `ESTADO_PY601_2811.md` (M3, aprobado por José Luis el 29-nov 12:23). No se renombra ningún otro archivo.
-- Bloques 13–14 y el miniproyecto Parquet de bronce a plata, con calidad y SIN Delta.
+- Miniproyecto Parquet de bronce a plata, con calidad y SIN Delta.
 - No tocar 11 ni 15–29.
 - El contenido que salió del 05 anterior (lectura/escritura, métodos, agregaciones, uniones) se guardó en `/workspace/cursos/py3xx/propuestas/_material_05_para_06_09/` y en el historial de git (`6959d6a`).
 - Después: decks y presentación 00 de cada bloque, `INSTRUCTOR_GUIDE.md`, y el renombre del repositorio py331→py601 (con aprobación).
