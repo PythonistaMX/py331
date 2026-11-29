@@ -4,7 +4,7 @@ Rama `contenido/py331-cuadernos-2811` (base origin/main `6959d6a`). **Sin push**
 
 ## Dónde quedé
 
-Bloques 05 a 10 terminados. 10 (`10_tipos_complejos_y_json.ipynb` y soluciones): arreglos, estructuras y mapas con la API de DataFrame, lectura de JSON con esquema explícito frente a inferencia, líneas malformadas (`columnNameOfCorruptRecord`), `from_json`/`to_json`/`get_json_object`, `explode` y aplanado, Parquet con tipos anidados; dos rondas en el devcontainer sin red, OK (soluciones con cwd `soluciones/`). El contenido anterior del 10 (arreglos y `LATERAL VIEW` en SQL) se guardó en `propuestas/_material_10_para_12_14/` para reutilizarlo en 12–14. 09 tiene una revisión con cambios (I1, I2, M1, M2) que va en un commit aparte. 10 espera revisión de Experto docente. Siguiente: 12 (consultas SQL, tipos y ANSI).
+Bloques 05 a 10 terminados. 10 (`10_tipos_complejos_y_json.ipynb` y soluciones): arreglos, estructuras y mapas con la API de DataFrame, lectura de JSON con esquema explícito frente a inferencia, líneas malformadas (`columnNameOfCorruptRecord`), `from_json`/`to_json`/`get_json_object`, `explode` y aplanado, Parquet con tipos anidados; dos rondas en el devcontainer sin red, OK (soluciones con cwd `soluciones/`). El contenido anterior del 10 (arreglos y `LATERAL VIEW` en SQL) se guardó en `propuestas/_material_10_para_12_14/` para reutilizarlo en 12–14. 09: correcciones de su revisión (conteos de right y full, AdaptiveSparkPlan, §10.1, unionByName) aplicadas en un commit aparte; 09 y su solución ejecutados una ronda, OK. 10 espera revisión de Experto docente. Siguiente: 12 (consultas SQL, tipos y ANSI).
 
 ## Commits desde `9410b7e` (cherry-pick de la CI de soluciones/)
 
