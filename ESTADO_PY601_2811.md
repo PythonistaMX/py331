@@ -4,7 +4,7 @@ Rama `contenido/py331-cuadernos-2811` (base origin/main `6959d6a`). **Sin push**
 
 ## Dónde quedé
 
-Bloques 05, 06, 07 y 08 terminados. 08 (`08_agregaciones_y_ventanas.ipynb` y soluciones): `groupBy`/`agg`, granularidad, filtros antes y después de agrupar, funciones de ventana (`row_number`, `rank`, `dense_rank`, `lag`, `rowsBetween`); dos rondas en el devcontainer sin red, OK en ambas (soluciones con cwd `soluciones/`). 07 tiene una revisión con cambios (I1, M1) que se aplica en un commit aparte. 08 espera revisión de Experto docente. Siguiente: 09 (uniones).
+Bloques 05, 06, 07 y 08 terminados. 08 (`08_agregaciones_y_ventanas.ipynb` y soluciones): `groupBy`/`agg`, granularidad, filtros antes y después de agrupar, funciones de ventana (`row_number`, `rank`, `dense_rank`, `lag`, `rowsBetween`); dos rondas en el devcontainer sin red, OK en ambas (soluciones con cwd `soluciones/`). 07: correcciones de su revisión (regla cliente_presente, F.round antes del ejercicio 1) aplicadas en un commit aparte; 07 y su solución ejecutados una ronda, OK. 08 espera revisión de Experto docente. Siguiente: 09 (uniones).
 
 ## Commits desde `9410b7e` (cherry-pick de la CI de soluciones/)
 
