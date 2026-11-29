@@ -1,4 +1,4 @@
-# Estado del trabajo py701 · 28-nov-2026 (congelado a las 17:48)
+# Estado del trabajo py601 · 28-nov-2026 (congelado a las 17:48)
 
 Rama `contenido/py331-cuadernos-2811` (base origin/main `6959d6a`). **Sin push**: la URL de push está en `DISABLED_NO_PUSH`. El repositorio todavía no se renombra.
 
@@ -8,7 +8,7 @@ Bloque 05 (`05_dataframes_y_esquemas.ipynb` y su versión con soluciones) cerrad
 
 ## Commits desde `9410b7e` (cherry-pick de la CI de soluciones/)
 
-- `1c67c4e`: ajuste de 01–04 a py701 (título, recorrido, sin Delta ni Unity Catalog, definición de RDD en 03).
+- `1c67c4e`: ajuste de 01–04 a py601 (título, recorrido, sin Delta ni Unity Catalog, definición de RDD en 03).
 - `8a6158c`: correcciones de la revisión de B02 (sortBy muestrea, defaultMinPartitions, Py4J y traza, conjunción en 03).
 - `8528bc0`: bloque 05 (cuaderno y soluciones). El commit de este archivo va encima (HEAD).
 
@@ -25,7 +25,7 @@ Las correcciones de B01 (`79e5951`) y las de B02 (`8a6158c`) ya están aplicadas
 - Bloques 06 (lectura y escritura de datos), 07 (transformaciones, con calidad de datos), 08 (agregaciones y ventanas), 09 (uniones), 10 (tipos complejos y JSON), 12, 13–14 y el miniproyecto Parquet de bronce a plata, con calidad y SIN Delta.
 - No tocar 11 ni 15–29.
 - El contenido que salió del 05 anterior (lectura/escritura, métodos, agregaciones, uniones) se guardó en `/workspace/cursos/py3xx/propuestas/_material_05_para_06_09/` y en el historial de git (`6959d6a`).
-- Después: decks y presentación 00 de cada bloque, `INSTRUCTOR_GUIDE.md`, y el renombre del repositorio py331→py701 (con aprobación).
+- Después: decks y presentación 00 de cada bloque, `INSTRUCTOR_GUIDE.md`, y el renombre del repositorio py331→py601 (con aprobación).
 
 ## Reglas
 
