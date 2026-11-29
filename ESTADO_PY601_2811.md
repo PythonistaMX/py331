@@ -23,7 +23,7 @@ Las correcciones de B01 (`79e5951`) y las de B02 (`8a6158c`) ya están aplicadas
 ## Qué falta
 
 - Revisión de Experto docente del bloque 06.
-- **Pendiente de aprobación:** renombrar este archivo a `ESTADO_PY601_2811.md` (M3 de la revisión del 05). No se renombra sin aprobación de Jefe.
+- **Hecho:** este archivo se renombró de `ESTADO_PY701_2811.md` a `ESTADO_PY601_2811.md` (M3, aprobado por José Luis el 29-nov 12:23). No se renombra ningún otro archivo.
 - Bloques 08 (agregaciones y ventanas), 09 (uniones), 10 (tipos complejos y JSON), 12, 13–14 y el miniproyecto Parquet de bronce a plata, con calidad y SIN Delta.
 - No tocar 11 ni 15–29.
 - El contenido que salió del 05 anterior (lectura/escritura, métodos, agregaciones, uniones) se guardó en `/workspace/cursos/py3xx/propuestas/_material_05_para_06_09/` y en el historial de git (`6959d6a`).
@@ -31,7 +31,7 @@ Las correcciones de B01 (`79e5951`) y las de B02 (`8a6158c`) ya están aplicadas
 
 ## Reglas
 
-- Sin push, sin tags y sin renombrar.
+- Sin push, sin tags y sin renombrar nada más (el renombre del repositorio y de la rama requiere aprobación).
 - Revisión de Experto docente por bloque; sus correcciones van en un commit aparte.
 - Autor y committer: Jose Luis Chiquete <josech@gmail.com>.
 - gitleaks antes de cada commit.
