@@ -4,7 +4,7 @@ Rama `contenido/py331-cuadernos-2811` (base origin/main `6959d6a`). **Sin push**
 
 ## Dónde quedé
 
-Bloque 05 cerrado (pendiente de revisión de Experto docente). Bloque 06 (`06_lectura_y_escritura_de_datos.ipynb` y su versión con soluciones) escrito y comiteado; **pendiente: dos rondas de ejecución completas** (si este archivo no dice lo contrario más abajo). Siguiente: 07 (transformaciones, con calidad de datos).
+Bloques 05 y 06 terminados. 05: corrección de la revisión de Experto docente aplicada (`5f73a4b`: orden de columnas en `==` y definición de `limit(n)`). 06 (`06_lectura_y_escritura_de_datos.ipynb` y su versión con soluciones): suite completa 20/20 en dos rondas; pendiente su revisión de Experto docente. Siguiente: 07 (transformaciones, con calidad de datos).
 
 ## Commits desde `9410b7e` (cherry-pick de la CI de soluciones/)
 
@@ -16,12 +16,14 @@ Las correcciones de B01 (`79e5951`) y las de B02 (`8a6158c`) ya están aplicadas
 
 ## Ejecución
 
-- Suite completa: dos rondas, 18/18 OK en cada una (29-nov).
-- gitleaks sin hallazgos sobre `6959d6a..HEAD`.
+- Suite completa (14 cuadernos de la raíz y 6 soluciones), dos rondas OK tras el 06: 20/20 en cada una.
+- 05 y su solución: una ronda OK tras la corrección.
+- gitleaks sin hallazgos antes de cada commit.
 
 ## Qué falta
 
-- Revisión de Experto docente del bloque 05.
+- Revisión de Experto docente del bloque 06.
+- **Pendiente de aprobación:** renombrar este archivo a `ESTADO_PY601_2811.md` (M3 de la revisión del 05). No se renombra sin aprobación de Jefe.
 - Bloques 07 (transformaciones, con calidad de datos), 08 (agregaciones y ventanas), 09 (uniones), 10 (tipos complejos y JSON), 12, 13–14 y el miniproyecto Parquet de bronce a plata, con calidad y SIN Delta.
 - No tocar 11 ni 15–29.
 - El contenido que salió del 05 anterior (lectura/escritura, métodos, agregaciones, uniones) se guardó en `/workspace/cursos/py3xx/propuestas/_material_05_para_06_09/` y en el historial de git (`6959d6a`).
