@@ -4,7 +4,7 @@ Rama `contenido/py331-cuadernos-2811` (base origin/main `6959d6a`). **Sin push**
 
 ## Dónde quedé
 
-Bloque 05 (`05_dataframes_y_esquemas.ipynb` y su versión con soluciones) cerrado: validadores y gitleaks limpios, y la suite completa (13 cuadernos de la raíz y 5 soluciones, con cwd en `soluciones/`) pasó 18/18 en dos rondas. Pendiente: revisión de Experto docente. Siguiente: 06.
+Bloque 05 cerrado (pendiente de revisión de Experto docente). Bloque 06 (`06_lectura_y_escritura_de_datos.ipynb` y su versión con soluciones) escrito y comiteado; **pendiente: dos rondas de ejecución completas** (si este archivo no dice lo contrario más abajo). Siguiente: 07 (transformaciones, con calidad de datos).
 
 ## Commits desde `9410b7e` (cherry-pick de la CI de soluciones/)
 
@@ -22,7 +22,7 @@ Las correcciones de B01 (`79e5951`) y las de B02 (`8a6158c`) ya están aplicadas
 ## Qué falta
 
 - Revisión de Experto docente del bloque 05.
-- Bloques 06 (lectura y escritura de datos), 07 (transformaciones, con calidad de datos), 08 (agregaciones y ventanas), 09 (uniones), 10 (tipos complejos y JSON), 12, 13–14 y el miniproyecto Parquet de bronce a plata, con calidad y SIN Delta.
+- Bloques 07 (transformaciones, con calidad de datos), 08 (agregaciones y ventanas), 09 (uniones), 10 (tipos complejos y JSON), 12, 13–14 y el miniproyecto Parquet de bronce a plata, con calidad y SIN Delta.
 - No tocar 11 ni 15–29.
 - El contenido que salió del 05 anterior (lectura/escritura, métodos, agregaciones, uniones) se guardó en `/workspace/cursos/py3xx/propuestas/_material_05_para_06_09/` y en el historial de git (`6959d6a`).
 - Después: decks y presentación 00 de cada bloque, `INSTRUCTOR_GUIDE.md`, y el renombre del repositorio py331→py601 (con aprobación).
