@@ -4,7 +4,7 @@ Rama `contenido/py331-cuadernos-2811` (base origin/main `6959d6a`). **Sin push**
 
 ## Dónde quedé
 
-Bloques 05, 06 y 07 terminados. 07 (`07_transformaciones_y_calidad_de_datos.ipynb` y soluciones): dos rondas completas en el devcontainer sin red, 22/22 OK en ambas. Correcciones de la revisión del 06 (I1, I2, M1 y §11.1) aplicadas en un commit aparte; 06 y su solución ejecutados una ronda, OK. 07 espera revisión de Experto docente. Siguiente: 08 (agregaciones y ventanas).
+Bloques 05, 06, 07 y 08 terminados. 08 (`08_agregaciones_y_ventanas.ipynb` y soluciones): `groupBy`/`agg`, granularidad, filtros antes y después de agrupar, funciones de ventana (`row_number`, `rank`, `dense_rank`, `lag`, `rowsBetween`); dos rondas en el devcontainer sin red, OK en ambas (soluciones con cwd `soluciones/`). 07 tiene una revisión con cambios (I1, M1) que se aplica en un commit aparte. 08 espera revisión de Experto docente. Siguiente: 09 (uniones).
 
 ## Commits desde `9410b7e` (cherry-pick de la CI de soluciones/)
 
@@ -24,7 +24,7 @@ Las correcciones de B01 (`79e5951`) y las de B02 (`8a6158c`) ya están aplicadas
 
 - Revisión de Experto docente del bloque 06.
 - **Hecho:** este archivo se renombró de `ESTADO_PY701_2811.md` a `ESTADO_PY601_2811.md` (M3, aprobado por José Luis el 29-nov 12:23). No se renombra ningún otro archivo.
-- Bloques 08 (agregaciones y ventanas), 09 (uniones), 10 (tipos complejos y JSON), 12, 13–14 y el miniproyecto Parquet de bronce a plata, con calidad y SIN Delta.
+- Bloque 09 (uniones), 10 (tipos complejos y JSON), 12, 13–14 y el miniproyecto Parquet de bronce a plata, con calidad y SIN Delta.
 - No tocar 11 ni 15–29.
 - El contenido que salió del 05 anterior (lectura/escritura, métodos, agregaciones, uniones) se guardó en `/workspace/cursos/py3xx/propuestas/_material_05_para_06_09/` y en el historial de git (`6959d6a`).
 - Después: decks y presentación 00 de cada bloque, `INSTRUCTOR_GUIDE.md`, y el renombre del repositorio py331→py601 (con aprobación).
