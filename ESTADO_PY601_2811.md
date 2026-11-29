@@ -4,7 +4,7 @@ Rama `contenido/py331-cuadernos-2811` (base origin/main `6959d6a`). **Sin push**
 
 ## Dónde quedé
 
-Bloques 05 a 09 terminados. 09 (`09_uniones_de_dataframes.ipynb` y soluciones): hechos y dimensiones, tipos de unión (inner, left, right, full, semi, anti, cross), llaves NULL y repetidas, columnas ambiguas con alias, conciliación de filas, shuffle frente a broadcast con `explain()`; dos rondas en el devcontainer sin red, OK (soluciones con cwd `soluciones/`). 08 tiene una revisión con cambios (I2, M1) y 07 un ajuste de datos del umbral «alto»: ambos van en un commit aparte. 09 espera revisión de Experto docente. Siguiente: 10 (tipos complejos y JSON).
+Bloques 05 a 09 terminados. 09 (`09_uniones_de_dataframes.ipynb` y soluciones): hechos y dimensiones, tipos de unión (inner, left, right, full, semi, anti, cross), llaves NULL y repetidas, columnas ambiguas con alias, conciliación de filas, shuffle frente a broadcast con `explain()`; dos rondas en el devcontainer sin red, OK (soluciones con cwd `soluciones/`). Correcciones aplicadas en un commit aparte: 07 (datos del umbral «alto»: pedido 6 con 3 unidades, dos «alto», uno en la frontera) y 08 (lag en §10, acumulado en §10.1, agregaciones condicionales en §6.1); 07 y 08 con sus soluciones ejecutados una ronda, OK. 09 espera revisión de Experto docente. Siguiente: 10 (tipos complejos y JSON).
 
 ## Commits desde `9410b7e` (cherry-pick de la CI de soluciones/)
 
