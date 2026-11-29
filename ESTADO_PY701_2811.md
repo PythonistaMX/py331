@@ -4,7 +4,7 @@ Rama `contenido/py331-cuadernos-2811` (base origin/main `6959d6a`). **Sin push**
 
 ## Dónde quedé
 
-Bloques 05 y 06 terminados y corregidos. Bloque 07 (`07_transformaciones_y_calidad_de_datos.ipynb` y su versión con soluciones) escrito y comiteado; **pendiente: dos rondas de ejecución completas** (se anotan más abajo cuando terminen). El 06 espera revisión de Experto docente. Siguiente: 08 (agregaciones y ventanas).
+Bloques 05, 06 y 07 terminados. 07 (`07_transformaciones_y_calidad_de_datos.ipynb` y soluciones): dos rondas completas en el devcontainer sin red, 22/22 OK en ambas. Correcciones de la revisión del 06 (I1, I2, M1 y §11.1) aplicadas en un commit aparte; 06 y su solución ejecutados una ronda, OK. 07 espera revisión de Experto docente. Siguiente: 08 (agregaciones y ventanas).
 
 ## Commits desde `9410b7e` (cherry-pick de la CI de soluciones/)
 
