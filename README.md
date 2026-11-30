@@ -6,7 +6,7 @@ El único requisito previo es Python. En este curso se aprende Spark desde cero.
 
 El entorno reproducible está en `.devcontainer/`. Las consultas SQL se hacen con `spark.sql()`, no con extensiones de celda. Todos los cuadernos crean la sesión con `sesion_spark.crear_sesion()` (módulo en la raíz del repositorio).
 
-Delta Lake (un formato de tablas) y Unity Catalog (un catálogo de datos) se ven en los siguientes cursos de la serie, py611 y py621. Este curso no los usa.
+El entorno de este curso no incluye Delta Lake (un formato de tablas) ni Unity Catalog (un catálogo de datos). Se cubren en los siguientes cursos de la serie, py611 y py621.
 
 ## Licencias
 
