@@ -3,19 +3,14 @@
 # cuadernos de lección de la raíz y de soluciones/ (no legado/) y recorre
 # el historial con gitleaks.
 #
-# Entorno de ejecución: el mismo del devcontainer sin construir la imagen.
-# Python 3.12, JDK 17, requirements.txt (PySpark 4.1.1, delta-spark 4.3.1),
-# los JAR de Delta y del conector de Unity Catalog horneados con el mismo
-# .devcontainer/fetch-jars.sh (en /opt/spark-jars, con caché) y la misma
-# spark-defaults.conf. Se prefiere a devcontainers/ci porque no necesita
-# permisos de escritura de paquetes, no depende de Docker ni de otra
-# acción de terceros, y arranca en minutos; el paso de coherencia evita que
-# requirements.txt y el devcontainer se desvíen.
+# Entorno de ejecución: el mismo del devcontainer, sin construir la imagen.
+# Python 3.12, Java 17 y requirements.txt (PySpark 4.3.0). Se prefiere a
+# devcontainers/ci porque no necesita permisos de escritura de paquetes,
+# no depende de Docker ni de otra acción de terceros, y arranca en minutos;
+# el paso de coherencia evita que requirements.txt y el devcontainer se desvíen.
 #
-# Etiquetas de celda: raises-exception, skip-execution, requiere-red (se
-# omite siempre) y requiere-uc (se ejecuta con el servidor de Unity Catalog
-# OSS levantado bajo demanda con scripts/iniciar_uc.sh, solo si algún
-# cuaderno la usa).
+# Etiquetas de celda: raises-exception, skip-execution y requiere-red
+# (esta última se omite siempre, porque la CI no usa red externa).
 
 name: CI
 
@@ -34,17 +29,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      SPARK_EXTRA_JARS_DIR: /opt/spark-jars
       SPARK_CONF_DIR: ${{ github.workspace }}/.devcontainer
       SPARK_LOCAL_IP: 127.0.0.1
       PYSPARK_PYTHON: python
       PYSPARK_DRIVER_PYTHON: python
-      UC_URI: http://localhost:8080
-      UC_CATALOG: unity
-      UC_AUTH_TYPE: static
-      # Marcador documentado por Unity Catalog con la autorización
-      # desactivada; no es un secreto.
-      UC_TOKEN: not-used
       CELDA_TIMEOUT: "180"
       CUADERNO_TIMEOUT: "900"
     steps:
@@ -75,7 +63,7 @@ jobs:
       - name: Comprobar que requirements.txt y el devcontainer coinciden
         run: |
           filtrar() {
-            grep -E '^(pyspark|delta-spark|pandas|jupyterlab|ipykernel|unitycatalog-client)' "$1" | sort
+            grep -E '^(pyspark|pandas|jupyterlab|ipykernel)' "$1" | sort
           }
           diff <(filtrar requirements.txt) <(filtrar .devcontainer/requirements.txt)
 
@@ -88,47 +76,9 @@ jobs:
       - name: Validar cuadernos, pies y etiquetas
         run: python .github/scripts/validar_cuadernos.py
 
-      - name: Preparar el directorio de JAR
-        run: |
-          sudo mkdir -p "${SPARK_EXTRA_JARS_DIR}"
-          sudo chown "$(id -u):$(id -g)" "${SPARK_EXTRA_JARS_DIR}"
-
-      - name: Restaurar los JAR de Delta y Unity Catalog
-        id: cache-jars
-        # v6.1.0
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
-        with:
-          path: /opt/spark-jars
-          key: jars-${{ hashFiles('.devcontainer/fetch-jars.sh') }}
-
-      - name: Hornear los JAR (como la imagen del devcontainer)
-        if: steps.cache-jars.outputs.cache-hit != 'true'
-        timeout-minutes: 10
-        run: bash .devcontainer/fetch-jars.sh
-
-      - name: Detectar si algún cuaderno requiere Unity Catalog
-        id: uc
-        run: python .github/scripts/ejecutar_cuadernos.py --detectar-uc
-
-      - name: Instalar JBang
-        if: steps.uc.outputs.necesita_uc == 'true'
-        timeout-minutes: 3
-        run: bash .github/scripts/instalar_jbang.sh
-
-      - name: Arrancar Unity Catalog OSS
-        if: steps.uc.outputs.necesita_uc == 'true'
-        timeout-minutes: 5
-        run: timeout 240 bash scripts/iniciar_uc.sh
-
       - name: Ejecutar cuadernos
         timeout-minutes: 20
-        env:
-          CI_UC_DISPONIBLE: ${{ steps.uc.outputs.necesita_uc == 'true' && '1' || '0' }}
         run: python .github/scripts/ejecutar_cuadernos.py
-
-      - name: Detener Unity Catalog OSS
-        if: always() && steps.uc.outputs.necesita_uc == 'true'
-        run: bash scripts/detener_uc.sh
 
   gitleaks:
     runs-on: ubuntu-latest

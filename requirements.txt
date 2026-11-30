@@ -1,13 +1,13 @@
-# Entorno del curso py601. Versiones alineadas con el devcontainer
-# (PySpark 4.1.1, delta-spark 4.3.1, Unity Catalog OSS 0.7.0).
-# delta-spark 4.3.1 exige pyspark<=4.1.1,>=4.0.1 (PyPI).
-# pandas se fija <3: PySpark 4.1 aún no soporta pandas 3 de forma completa.
+# Entorno del curso py601. Versiones alineadas con el devcontainer.
+# PySpark 4.3.0 es la versión estable más reciente publicada en PyPI.
+# Official docs: Spark 4.3.0 admite Java 17, 21 y 25, y Python 3.11 o posterior.
+# Este curso no instala herramientas de tablas transaccionales ni de
+# catálogo compartido; se ven en cursos posteriores de la serie.
+# pandas se mantiene en la serie 2 hasta confirmar el uso con la serie 3.
 # No incluir sparksql-magic: las consultas SQL se hacen con spark.sql().
-pyspark[sql]==4.1.1
-delta-spark==4.3.1
-pandas>=2.2.0,<3
+pyspark[sql]==4.3.0
+pandas>=2.3.3,<3
 jupyterlab==4.6.6
 ipykernel==7.4.0
-unitycatalog-client==0.7.0
 nbformat==5.11.1
 nbclient==0.10.2

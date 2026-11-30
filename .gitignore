@@ -131,10 +131,7 @@ dmypy.json
 conteo/
 datos*/
 
-# Servidor Unity Catalog OSS local (puede generar token.txt y llaves; no versionar)
-uc-server/
-
-# Artefactos locales de Spark / Unity Catalog
+# Artefactos locales de Spark
 spark-warehouse/
 metastore_db/
 derby.log
