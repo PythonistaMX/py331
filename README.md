@@ -1,6 +1,6 @@
 # py601
 
-Ingeniería de datos con PySpark.
+PySpark para ingeniería de datos: de DataFrames a Spark SQL.
 
 Curso de PySpark y Spark SQL. PySpark es la interfaz de Python para Apache Spark, un motor para procesar conjuntos de datos grandes. Spark SQL es el módulo de Spark que permite consultar esos datos con el lenguaje SQL.
 
