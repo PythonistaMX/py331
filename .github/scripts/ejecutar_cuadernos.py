@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Ejecuta con nbclient los cuadernos de lección de la raíz (no legado/).
+"""Ejecuta con nbclient los cuadernos de lección de la raíz y de
+soluciones/ (no legado/).
 
 Etiquetas de celda:
   raises-exception  error didáctico esperado; después de ejecutar se
@@ -13,9 +14,15 @@ Etiquetas de celda:
                     aunque además lleve skip-execution.
 
 Cada cuaderno se ejecuta con un kernel nuevo y en un directorio temporal
-propio (con enlaces a data/, img/, scripts/ y los módulos de la raíz), para que spark-warehouse y metastore_db
-de un cuaderno no afecten a otro ni ensucien el repositorio. El repositorio
-no se modifica. Falla (código 1) si falla cualquier cuaderno.
+propio (con enlaces a data/, img/, scripts/ y los módulos de la raíz), para
+que spark-warehouse y metastore_db de un cuaderno no afecten a otro ni
+ensucien el repositorio. El repositorio no se modifica.
+
+El directorio de trabajo es el que usaría el estudiante al abrir el
+cuaderno: la raíz para las lecciones y soluciones/ para las versiones con
+soluciones, de modo que import sesion_spark, data/ e img/ se resuelvan
+igual (los de soluciones/ buscan sesion_spark.py en . o .. y enlazan el
+logo con ../img/). Falla (código 1) si falla cualquier cuaderno.
 
 Uso:
   python .github/scripts/ejecutar_cuadernos.py            # ejecuta todo
@@ -64,12 +71,19 @@ class Resultado:
     fallas: list[str] = field(default_factory=list)
 
 
-def listar_lecciones() -> list[str]:
+def _cuadernos(patron: str) -> list[str]:
     return [
         p
-        for p in sorted(glob.glob("[0-9][0-9]_*.ipynb"))
+        for p in sorted(glob.glob(patron))
         if "Copy" not in os.path.basename(p)
     ]
+
+
+def listar_lecciones() -> list[str]:
+    """Lecciones de la raíz y, si existen, las versiones en soluciones/."""
+    return _cuadernos("[0-9][0-9]_*.ipynb") + _cuadernos(
+        os.path.join("soluciones", "[0-9][0-9]_*_soluciones.ipynb")
+    )
 
 
 def etiquetas(cell) -> list[str]:
@@ -147,7 +161,7 @@ def comprobar_errores_esperados(ruta: str, nb) -> list[str]:
     return fallas
 
 
-NO_ENLAZAR = {".git", ".github", "legado", "spark-warehouse", "metastore_db", "uc-server"}
+NO_ENLAZAR = {".git", ".github", "legado", "soluciones", "ejercicios", "spark-warehouse", "metastore_db", "uc-server"}
 
 
 def enlazar_raiz(raiz: str, tmp: str) -> None:
@@ -162,6 +176,22 @@ def enlazar_raiz(raiz: str, tmp: str) -> None:
         os.symlink(os.path.join(raiz, nombre), os.path.join(tmp, nombre))
 
 
+def directorio_trabajo(ruta: str, tmp: str) -> str:
+    """cwd que usaría el estudiante al abrir el cuaderno.
+
+    En la raíz, tmp (réplica de la raíz). En soluciones/, tmp/soluciones,
+    para que ../data, ../img y la búsqueda de sesion_spark.py en . o ..
+    resuelvan igual que al trabajar desde esa carpeta. No se enlaza la
+    carpeta real, para que spark-warehouse no se escriba en el repositorio.
+    """
+    padre = os.path.dirname(os.path.normpath(ruta))
+    if padre in ("", "."):
+        return tmp
+    destino = os.path.join(tmp, padre)
+    os.makedirs(destino, exist_ok=True)
+    return destino
+
+
 def _alarma(_signum, _frame):
     raise TiempoAgotado(f"superó {CUADERNO_TIMEOUT} s en total")
 
@@ -174,13 +204,14 @@ def ejecutar(ruta: str, uc_disponible: bool) -> Resultado:
     inicio = time.monotonic()
     with tempfile.TemporaryDirectory(prefix="nb-") as tmp:
         enlazar_raiz(raiz, tmp)
+        cwd = directorio_trabajo(ruta, tmp)
         cliente = NotebookClient(
             nb,
             timeout=CELDA_TIMEOUT,
             kernel_name="python3",
             allow_errors=False,
             skip_cells_with_tag="skip-execution",
-            resources={"metadata": {"path": tmp}},
+            resources={"metadata": {"path": cwd}},
         )
         signal.signal(signal.SIGALRM, _alarma)
         signal.alarm(CUADERNO_TIMEOUT)
@@ -242,7 +273,7 @@ def main(argv: list[str]) -> int:
     pedidos = [a for a in argv if not a.startswith("--")]
     rutas = pedidos or listar_lecciones()
     if not rutas:
-        print("[EJECUCIÓN] No hay cuadernos de lección en la raíz.", file=sys.stderr)
+        print("[EJECUCIÓN] No hay cuadernos de lección en la raíz ni en soluciones/.", file=sys.stderr)
         return 1
 
     if detectar:

@@ -6,8 +6,11 @@ pie incluya 2017-2027. También comprueba las etiquetas de omisión: toda
 celda con una etiqueta requiere-* debe llevar también skip-execution, y
 toda celda omitida debe declarar un motivo requiere-*.
 
-No exige la fórmula «La siguiente celda» (decisión de José Luis para
-py331). No ejecuta lecciones. Omite legado/.
+Aplica las mismas reglas a las lecciones de la raíz, a soluciones/ (si
+existen) y a ejercicios/ (si existen). El logo de portada, incluido el
+../img/ de los cuadernos en soluciones/, lo comprueba
+validar_pythonista.py. No exige la fórmula «La siguiente celda»
+(decisión de José Luis para py331). No ejecuta lecciones. Omite legado/.
 """
 
 from __future__ import annotations
