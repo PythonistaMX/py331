@@ -155,7 +155,7 @@ def main() -> int:
         uc_lista = False
 
     print("=== Versiones ===")
-    spark = crear_sesion(app_name="py331-prueba", con_unity=uc_lista)
+    spark = crear_sesion(app_name="py601-prueba", con_unity=uc_lista)
     vers = _versiones(spark)
     for k, v in vers.items():
         print(f"  {k}: {v}")
@@ -165,7 +165,7 @@ def main() -> int:
     codigo = 0
     try:
         probar_spark_sql(spark)
-        with tempfile.TemporaryDirectory(prefix="py331-delta-") as tmp:
+        with tempfile.TemporaryDirectory(prefix="py601-delta-") as tmp:
             probar_delta(spark, Path(tmp))
         if uc_lista:
             try:

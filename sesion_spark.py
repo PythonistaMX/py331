@@ -9,7 +9,7 @@ Todos los cuadernos del curso crean su sesión así (se ejecutan desde la raíz
 del repositorio):
 
     from sesion_spark import crear_sesion
-    spark = crear_sesion("py331-<cuaderno>")
+    spark = crear_sesion("py601-<cuaderno>")
 
 Los cuadernos que necesitan el catálogo llaman a
 ``crear_sesion(..., con_unity=True)`` con el servidor ya arrancado.
@@ -41,7 +41,7 @@ def _lista_jars(directorio: str) -> list[str]:
 
 
 def crear_sesion(
-    app_name: str = "py331-pyspark",
+    app_name: str = "py601-pyspark",
     con_unity: bool = False,
 ) -> SparkSession:
     """Crea una sesión local con Delta.
