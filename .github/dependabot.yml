@@ -14,15 +14,11 @@ updates:
       spark-stack:
         patterns:
           - "pyspark"
-          - "delta-spark"
-          - "unitycatalog-client"
       pip-minor-patch:
         patterns:
           - "*"
         exclude-patterns:
           - "pyspark"
-          - "delta-spark"
-          - "unitycatalog-client"
         update-types:
           - "minor"
           - "patch"
@@ -30,9 +26,6 @@ updates:
       - dependency-name: "pandas"
         update-types:
           - "version-update:semver-major"
-      - dependency-name: "pyspark"
-        versions:
-          - ">=4.3.0"
 
   - package-ecosystem: github-actions
     directory: /

@@ -1,28 +1,32 @@
 {
-  "name": "py601 · Ingeniería de datos con PySpark (Pythonista)",
+  "name": "py601 · PySpark para ingeniería de datos: de DataFrames a Spark SQL (Pythonista)",
   "build": {
     "dockerfile": "Dockerfile",
     "context": ".."
   },
   "workspaceFolder": "/workspaces/py601",
-  "forwardPorts": [8888, 4040, 8080],
+  "forwardPorts": [
+    8888,
+    4040
+  ],
   "portsAttributes": {
-    "8888": { "label": "JupyterLab", "onAutoForward": "notify" },
-    "4040": { "label": "Spark UI", "onAutoForward": "notify" },
-    "8080": { "label": "Unity Catalog OSS (bajo demanda)", "onAutoForward": "notify" }
+    "8888": {
+      "label": "JupyterLab",
+      "onAutoForward": "notify"
+    },
+    "4040": {
+      "label": "Spark UI",
+      "onAutoForward": "notify"
+    }
   },
   "hostRequirements": {
     "cpus": 4,
     "memory": "8gb"
   },
   "remoteEnv": {
-    "UC_URI": "http://localhost:8080",
-    "UC_CATALOG": "unity",
-    "UC_AUTH_TYPE": "static",
-    "UC_TOKEN": "not-used",
     "SPARK_CONF_DIR": "/opt/spark-conf",
-    "SPARK_EXTRA_JARS_DIR": "/opt/spark-jars",
-    "JBANG_DIR": "/opt/jbang-home"
+    "PYSPARK_PYTHON": "python",
+    "PYSPARK_DRIVER_PYTHON": "python"
   },
   "customizations": {
     "vscode": {
@@ -37,7 +41,9 @@
       ]
     },
     "codespaces": {
-      "openFiles": ["README.md"]
+      "openFiles": [
+        "README.md"
+      ]
     }
   }
 }

@@ -22,7 +22,7 @@ import sys
 import nbformat
 
 PIE = "2017-2027"
-REQUIERE_CONOCIDAS = {"requiere-red", "requiere-uc"}
+REQUIERE_CONOCIDAS = {"requiere-red"}
 EXIGIR_CUADERNOS_DE_LECCION = True
 
 
@@ -110,9 +110,7 @@ def comprobar_etiquetas_omision(path: str, nb) -> list[str]:
         tags = etiquetas(cell)
         motivos = [t for t in tags if t.startswith("requiere-")]
         desconocidos = [t for t in motivos if t not in REQUIERE_CONOCIDAS]
-        # requiere-uc se ejecuta en la CI si el servidor está arriba, así que
-        # no exige skip-execution; las demás sí (se omiten siempre).
-        omitibles = [t for t in motivos if t != "requiere-uc"]
+        omitibles = list(motivos)
         omitida = "skip-execution" in tags
         if desconocidos:
             fallas.append(

@@ -7,11 +7,6 @@ Etiquetas de celda:
                     comprueba que la celda sí haya producido un error.
   skip-execution    la celda no se ejecuta.
   requiere-red      la celda no se ejecuta nunca en la CI (sin red externa).
-  requiere-uc       la celda necesita el servidor de Unity Catalog OSS.
-                    Se ejecuta solo si CI_UC_DISPONIBLE=1 (el workflow lo
-                    levanta con scripts/iniciar_uc.sh cuando algún cuaderno
-                    la usa); si no, se omite. Con el servidor arriba corre
-                    aunque además lleve skip-execution.
 
 Cada cuaderno se ejecuta con un kernel nuevo y en un directorio temporal
 propio (con enlaces a data/, img/, scripts/ y los módulos de la raíz), para
@@ -26,11 +21,10 @@ logo con ../img/). Falla (código 1) si falla cualquier cuaderno.
 
 Uso:
   python .github/scripts/ejecutar_cuadernos.py            # ejecuta todo
-  python .github/scripts/ejecutar_cuadernos.py --detectar-uc
   python .github/scripts/ejecutar_cuadernos.py archivo.ipynb ...
 
 Variables: CELDA_TIMEOUT (s, 180), CUADERNO_TIMEOUT (s, 900),
-CI_UC_DISPONIBLE, GITHUB_STEP_SUMMARY, GITHUB_OUTPUT.
+GITHUB_STEP_SUMMARY.
 """
 
 from __future__ import annotations
@@ -65,7 +59,6 @@ class Resultado:
     celdas: int = 0
     omitidas_red: int = 0
     omitidas_otras: int = 0
-    ejecutadas_uc: int = 0
     segundos: float = 0.0
     error: str = ""
     fallas: list[str] = field(default_factory=list)
@@ -90,12 +83,6 @@ def etiquetas(cell) -> list[str]:
     return list((cell.metadata or {}).get("tags") or [])
 
 
-def usa_uc(nb) -> bool:
-    return any(
-        c.cell_type == "code" and "requiere-uc" in etiquetas(c) for c in nb.cells
-    )
-
-
 def una_linea(texto: str, limite: int = 160) -> str:
     texto = ANSI.sub("", texto or "")
     primera = next((ln.strip() for ln in texto.splitlines() if ln.strip()), "")
@@ -113,7 +100,7 @@ def causa(ename: str, evalue: str) -> str:
     return f"{ename}: {detalle}"
 
 
-def preparar_omisiones(nb, uc_disponible: bool, res: Resultado) -> None:
+def preparar_omisiones(nb, res: Resultado) -> None:
     """Añade en memoria skip-execution a las celdas que no deben correr."""
     for cell in nb.cells:
         if cell.cell_type != "code":
@@ -122,12 +109,6 @@ def preparar_omisiones(nb, uc_disponible: bool, res: Resultado) -> None:
         tags = etiquetas(cell)
         if "requiere-red" in tags:
             omitir, res.omitidas_red = True, res.omitidas_red + 1
-        elif "requiere-uc" in tags:
-            omitir = not uc_disponible
-            if omitir:
-                res.omitidas_otras += 1
-            else:
-                res.ejecutadas_uc += 1
         elif "skip-execution" in tags:
             omitir, res.omitidas_otras = True, res.omitidas_otras + 1
         else:
@@ -161,7 +142,7 @@ def comprobar_errores_esperados(ruta: str, nb) -> list[str]:
     return fallas
 
 
-NO_ENLAZAR = {".git", ".github", "legado", "soluciones", "ejercicios", "spark-warehouse", "metastore_db", "uc-server"}
+NO_ENLAZAR = {".git", ".github", "legado", "soluciones", "ejercicios", "spark-warehouse", "metastore_db"}
 
 
 def enlazar_raiz(raiz: str, tmp: str) -> None:
@@ -196,10 +177,10 @@ def _alarma(_signum, _frame):
     raise TiempoAgotado(f"superó {CUADERNO_TIMEOUT} s en total")
 
 
-def ejecutar(ruta: str, uc_disponible: bool) -> Resultado:
+def ejecutar(ruta: str) -> Resultado:
     res = Resultado(ruta=ruta)
     nb = nbformat.read(ruta, as_version=4)
-    preparar_omisiones(nb, uc_disponible, res)
+    preparar_omisiones(nb, res)
     raiz = os.getcwd()
     inicio = time.monotonic()
     with tempfile.TemporaryDirectory(prefix="nb-") as tmp:
@@ -241,21 +222,20 @@ def ejecutar(ruta: str, uc_disponible: bool) -> Resultado:
     return res
 
 
-def escribir_resumen(resultados: list[Resultado], uc_disponible: bool) -> None:
+def escribir_resumen(resultados: list[Resultado]) -> None:
     lineas = [
         "### Ejecución de cuadernos",
         "",
-        f"Unity Catalog OSS disponible: **{'sí' if uc_disponible else 'no'}** · "
-        f"timeout por celda: {CELDA_TIMEOUT} s · por cuaderno: {CUADERNO_TIMEOUT} s",
+        f"Timeout por celda: {CELDA_TIMEOUT} s · por cuaderno: {CUADERNO_TIMEOUT} s",
         "",
-        "| Cuaderno | Estado | Celdas | Omitidas (red / otras) | UC | Tiempo (s) | Error |",
-        "| --- | :-: | --: | :-: | --: | --: | --- |",
+        "| Cuaderno | Estado | Celdas | Omitidas (red / otras) | Tiempo (s) | Error |",
+        "| --- | :-: | --: | :-: | --: | --- |",
     ]
     for r in resultados:
         icono = "✅" if r.estado == "OK" else "❌"
         lineas.append(
             f"| `{r.ruta}` | {icono} {r.estado} | {r.celdas} | "
-            f"{r.omitidas_red} / {r.omitidas_otras} | {r.ejecutadas_uc} | "
+            f"{r.omitidas_red} / {r.omitidas_otras} | "
             f"{r.segundos:.1f} | {r.error} |"
         )
     ok = sum(1 for r in resultados if r.estado == "OK")
@@ -269,32 +249,21 @@ def escribir_resumen(resultados: list[Resultado], uc_disponible: bool) -> None:
 
 
 def main(argv: list[str]) -> int:
-    detectar = "--detectar-uc" in argv
     pedidos = [a for a in argv if not a.startswith("--")]
     rutas = pedidos or listar_lecciones()
     if not rutas:
         print("[EJECUCIÓN] No hay cuadernos de lección en la raíz ni en soluciones/.", file=sys.stderr)
         return 1
 
-    if detectar:
-        necesita = any(usa_uc(nbformat.read(p, as_version=4)) for p in rutas)
-        print(f"[EJECUCIÓN] Algún cuaderno requiere UC: {necesita}")
-        salida = os.environ.get("GITHUB_OUTPUT")
-        if salida:
-            with open(salida, "a", encoding="utf-8") as fh:
-                fh.write(f"necesita_uc={'true' if necesita else 'false'}\n")
-        return 0
-
-    uc_disponible = os.environ.get("CI_UC_DISPONIBLE") == "1"
     resultados: list[Resultado] = []
     for ruta in rutas:
         print(f"[EJECUCIÓN] {ruta} …", flush=True)
-        r = ejecutar(ruta, uc_disponible)
+        r = ejecutar(ruta)
         marca = "OK" if r.estado == "OK" else "FAIL"
         print(f"[{marca}] {ruta} ({r.segundos:.1f} s) {r.error}", flush=True)
         resultados.append(r)
 
-    escribir_resumen(resultados, uc_disponible)
+    escribir_resumen(resultados)
     fallidos = [r.ruta for r in resultados if r.estado != "OK"]
     if fallidos:
         print("\n[EJECUCIÓN] Fallaron:", *fallidos, sep="\n  - ", file=sys.stderr)

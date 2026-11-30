@@ -21,7 +21,7 @@ PERMISO = re.compile(
     r"\(https://www\." + re.escape(DOMINIO) + r"\)"
 )
 MENCION = re.compile(re.escape(DOMINIO), re.IGNORECASE)
-OMITIR_DIRS = {".git", ".venv", "venv", "__pycache__", ".ipynb_checkpoints", "legado", "uc-server", "spark-warehouse", "metastore_db"}
+OMITIR_DIRS = {".git", ".venv", "venv", "__pycache__", ".ipynb_checkpoints", "legado", "spark-warehouse", "metastore_db"}
 
 
 def fuente(cell: dict) -> str:
