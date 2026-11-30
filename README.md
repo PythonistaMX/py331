@@ -1,10 +1,12 @@
-# py601
+# py601 · PySpark para ingeniería de datos: de DataFrames a Spark SQL
 
-Ingeniería de datos con PySpark.
+Curso de PySpark y Spark SQL. PySpark es la interfaz de Python para Apache Spark, un motor para procesar conjuntos de datos grandes. Spark SQL es el módulo de Spark que permite consultar esos datos con el lenguaje SQL.
 
-Curso de PySpark, Spark SQL y Delta Lake, con una introducción breve a Unity Catalog open source.
+El único requisito previo es Python. En este curso se aprende Spark desde cero.
 
-El entorno reproducible está en `.devcontainer/`. Arranque de Unity Catalog OSS bajo demanda: `scripts/iniciar_uc.sh`. Las consultas SQL se hacen con `spark.sql()`, no con extensiones de celda. Todos los cuadernos crean la sesión con `sesion_spark.crear_sesion()` (módulo en la raíz; Unity Catalog solo con `con_unity=True`).
+El entorno reproducible está en `.devcontainer/`. Las consultas SQL se hacen con `spark.sql()`, no con extensiones de celda. Todos los cuadernos crean la sesión con `sesion_spark.crear_sesion()` (módulo en la raíz del repositorio).
+
+El entorno de este curso no incluye Delta Lake (un formato de tablas) ni Unity Catalog (un catálogo de datos). Se cubren en los siguientes cursos de la serie, py611 y py621.
 
 ## Licencias
 
