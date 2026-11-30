@@ -6,7 +6,7 @@
 # pandas se mantiene en la serie 2 hasta confirmar el uso con la serie 3.
 # No incluir sparksql-magic: las consultas SQL se hacen con spark.sql().
 pyspark[sql]==4.3.0
-pandas>=2.2.0,<3
+pandas>=2.3.3,<3
 jupyterlab==4.6.6
 ipykernel==7.4.0
 nbformat==5.11.1
