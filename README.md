@@ -1,6 +1,6 @@
-# py331
+# py601
 
-PySpark y Spark SQL.
+Ingeniería de datos con PySpark.
 
 Curso de PySpark, Spark SQL y Delta Lake, con una introducción breve a Unity Catalog open source.
 

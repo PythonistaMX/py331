@@ -1,4 +1,4 @@
-# Entorno del curso py331. Versiones alineadas con el devcontainer
+# Entorno del curso py601. Versiones alineadas con el devcontainer
 # (PySpark 4.1.1, delta-spark 4.3.1, Unity Catalog OSS 0.7.0).
 # delta-spark 4.3.1 exige pyspark<=4.1.1,>=4.0.1 (PyPI).
 # pandas se fija <3: PySpark 4.1 aún no soporta pandas 3 de forma completa.

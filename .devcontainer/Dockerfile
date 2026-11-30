@@ -45,4 +45,4 @@ RUN python -m pip install --upgrade pip \
 RUN ln -sf /opt/jbang/bin/jbang /usr/local/bin/jbang
 
 USER vscode
-WORKDIR /workspaces/py331
+WORKDIR /workspaces/py601

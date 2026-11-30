@@ -1,6 +1,6 @@
-# Entorno de desarrollo propuesto para py331 (PySpark y Spark SQL)
+# Entorno de desarrollo propuesto para py601 (Ingeniería de datos con PySpark)
 
-Entorno técnico de py331. El material didáctico y el orden de los cuadernos los define el Experto docente. Las versiones siguen su especificación del 28-nov-2026. Delta Lake y la introducción a Unity Catalog OSS quedan dentro de py331 (no hay un curso py335 aparte). Las consultas SQL se hacen con `spark.sql()`.
+Entorno técnico de py601. El material didáctico y el orden de los cuadernos los define el Experto docente. Las versiones siguen su especificación del 28-nov-2026. Delta Lake y la introducción a Unity Catalog OSS quedan dentro de py601 (no hay un curso py335 aparte). Las consultas SQL se hacen con `spark.sql()`.
 
 ## Qué incluye
 
@@ -23,8 +23,8 @@ Todos los cuadernos crean la sesión con el módulo `sesion_spark.py` de la raí
 ```python
 from sesion_spark import crear_sesion
 
-spark = crear_sesion("py331-mi-cuaderno")                  # Spark + Delta
-spark = crear_sesion("py331-mi-cuaderno", con_unity=True)  # además UC OSS (servidor arrancado)
+spark = crear_sesion("py601-mi-cuaderno")                  # Spark + Delta
+spark = crear_sesion("py601-mi-cuaderno", con_unity=True)  # además UC OSS (servidor arrancado)
 ```
 
 La prueba automática está en `probar_entorno.py`. Para detener el servidor: `./scripts/detener_uc.sh`.
